@@ -833,18 +833,13 @@ The exact structure may evolve as development continues.
 Screenshots are included here to provide a visual overview of SentinelUX.
 
 ## Security Intelligence Dashboard
+<img width="1919" height="1021" alt="image" src="https://github.com/user-attachments/assets/25a08cf1-1354-4ccd-a474-f4165f73dc1d" />
 
-Add a screenshot of the main dashboard here.
-
-```text
-![SentinelUX Security Dashboard](./screenshots/dashboard.png)
-```
-
----
+<img width="1919" height="1019" alt="image" src="https://github.com/user-attachments/assets/e8e804e1-1da9-4007-bcf3-aa1b4c3cfe36" />
 
 ## PhishAware
 
-Add a screenshot showing the phishing-awareness interface.
+<img width="956" height="503" alt="image" src="https://github.com/user-attachments/assets/d89c0a17-bed2-481c-9bdc-5f2be48d141f" />
 
 ```text
 ![SentinelUX PhishAware](./screenshots/phishaware.png)
@@ -854,35 +849,19 @@ Add a screenshot showing the phishing-awareness interface.
 
 ## Website Risk Assessment
 
-Add a screenshot showing the website assessment interface.
+<img width="959" height="508" alt="image" src="https://github.com/user-attachments/assets/1352b43c-1908-4cc9-9184-bcbb6bfa597e" />
+
 
 ```text
 ![SentinelUX Website Risk Assessment](./screenshots/website-risk.png)
 ```
 
----
-
 ## Digital Forensics
 
-Add a screenshot showing the digital forensics or investigation interface.
 
 ```text
 ![SentinelUX Digital Forensics](./screenshots/digital-forensics.png)
 ```
-
-### Recommended screenshot directory
-
-```text
-screenshots/
-├── dashboard.png
-├── phishaware.png
-├── website-risk.png
-└── digital-forensics.png
-```
-
-Only add screenshots that actually exist in the repository.
-
----
 
 # Known Limitations
 
