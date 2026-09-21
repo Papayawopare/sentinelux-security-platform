@@ -1,0 +1,20 @@
+.reviewer-shell{max-width:640px}
+.reviewer-login{display:grid;gap:14px;max-width:360px;margin-top:20px}
+.reviewer-login input{padding:12px 14px;border:1px solid var(--line);border-radius:6px;font-size:14px;font-family:inherit}
+.reviewer-login button{background:var(--ink);color:#fff;border:0;border-radius:6px;padding:12px 16px;font-weight:800;font-size:12px}
+.reviewer-login button:disabled{opacity:.5;cursor:default}
+.reviewer-error{color:#c0203f;font-size:12px;font-weight:700}
+.reviewer-topbar{display:flex;align-items:center;justify-content:space-between;margin:24px 0}
+.reviewer-topbar span{font-size:12px;color:var(--muted);font-weight:700}
+.reviewer-topbar button{background:transparent;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:11px;font-weight:800;color:#383842}
+.reviewer-empty{color:var(--muted);font-size:13px;padding:32px 0}
+.reviewer-queue{display:grid;gap:12px}
+.reviewer-card{border:1px solid var(--line);border-radius:8px;padding:18px;background:#fff}
+.reviewer-card h3{margin:0 0 6px;font-size:16px;letter-spacing:-.02em}
+.reviewer-card p{margin:2px 0;font-size:12px;color:var(--muted)}
+.reviewer-actions{display:flex;gap:10px;margin-top:14px}
+.reviewer-actions button{border:0;border-radius:6px;padding:9px 14px;font-size:11px;font-weight:800;color:#fff}
+.reviewer-approve{background:#1a8f5e}
+.reviewer-reject{background:#c0203f}
+.reviewer-actions button:disabled{opacity:.5;cursor:default}
+.reviewer-reason{margin-top:10px;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:12px;font-family:inherit}
