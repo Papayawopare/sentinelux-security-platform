@@ -1,0 +1,1890 @@
+/* ==========================================================================
+   Sentinelux Resources & Cisco-Grade Technical Architecture Documentation
+   ========================================================================== */
+
+.resources-page {
+  min-height: 100vh;
+  padding: 24px 0 80px;
+  background: linear-gradient(180deg, #f0f4fc 0%, #f7f9fd 30%, #ffffff 100%);
+  color: #111827;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.resource-shell {
+  width: min(1320px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Top Navigation Header
+   -------------------------------------------------------------------------- */
+.resource-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 16px 24px;
+  border-radius: 20px;
+  background: rgba(9, 14, 28, 0.96);
+  border: 1px solid rgba(121, 214, 255, 0.16);
+  box-shadow: 0 18px 40px rgba(10, 15, 30, 0.2);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1e90ff, #ff0f7b);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: 0 4px 12px rgba(30, 144, 255, 0.35);
+}
+
+.brand-wordmark {
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.brand-wordmark span {
+  color: #79d6ff;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1e90ff;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eyebrow span {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  background: linear-gradient(90deg, #ff0f7b, #1e90ff);
+  border-radius: 2px;
+}
+
+.eyebrow.light {
+  color: rgba(214, 236, 255, 0.85);
+}
+
+.eyebrow.tiny {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+.resource-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.resource-nav a {
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  position: relative;
+  padding: 4px 0;
+}
+
+.resource-nav a:hover,
+.resource-nav a.active {
+  color: #ffffff;
+}
+
+.resource-nav a.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #79d6ff;
+  border-radius: 2px;
+}
+
+.cta-inline,
+.primary-cta,
+.text-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.cta-inline {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(121, 214, 255, 0.4);
+  background: rgba(121, 214, 255, 0.1);
+  color: #ebf9ff;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.cta-inline:hover {
+  background: rgba(121, 214, 255, 0.2);
+  border-color: rgba(121, 214, 255, 0.7);
+  transform: translateY(-1px);
+}
+
+.cta-inline svg,
+.primary-cta svg,
+.text-cta svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.primary-cta {
+  padding: 13px 22px;
+  border-radius: 10px;
+  background: linear-gradient(105deg, #1e90ff 0%, #4169e1 50%, #ff0f7b 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(30, 144, 255, 0.3);
+  border: none;
+}
+
+.primary-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(30, 144, 255, 0.45);
+}
+
+.text-cta {
+  padding: 8px 12px;
+  color: #1e90ff;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.text-cta:hover {
+  color: #4169e1;
+  gap: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Section
+   -------------------------------------------------------------------------- */
+.resource-hero,
+.resource-hero.panel-surface {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 36px;
+  align-items: center;
+  margin-top: 24px;
+  padding: clamp(32px, 5vw, 56px);
+  border-radius: 24px;
+  background: radial-gradient(circle at 85% 20%, rgba(30, 144, 255, 0.28), transparent 50%),
+              radial-gradient(circle at 10% 90%, rgba(255, 15, 123, 0.22), transparent 45%),
+              linear-gradient(145deg, #090e1f 0%, #0d1730 55%, #102144 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(121, 214, 255, 0.28) !important;
+  box-shadow: 0 24px 64px rgba(7, 12, 26, 0.45), 0 0 0 1px rgba(121, 214, 255, 0.12);
+  position: relative;
+  overflow: hidden;
+  animation: heroEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.resource-hero::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -40%;
+  width: 180%;
+  height: 180%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(121, 214, 255, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+  animation: ambientFloat 12s ease-in-out infinite alternate;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow.bright {
+  color: #79d6ff !important;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  font-weight: 800;
+  text-shadow: 0 0 14px rgba(121, 214, 255, 0.5);
+}
+
+.hero-copy h1 {
+  margin: 16px 0 18px;
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  color: #ffffff !important;
+  font-weight: 800;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+}
+
+.hero-gradient-text {
+  background: linear-gradient(135deg, #ffffff 40%, #cbe9ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-glow-text {
+  background: linear-gradient(135deg, #79d6ff 0%, #a4e5ff 50%, #ff8ec7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.resource-hero .hero-text {
+  max-width: 600px;
+  margin: 0;
+  color: #e2eafc !important;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.7;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.hero-panel {
+  position: relative;
+  z-index: 2;
+  padding: 26px;
+  border-radius: 20px;
+  background: rgba(12, 22, 44, 0.92);
+  border: 1px solid rgba(121, 214, 255, 0.25);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.hero-panel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), 0 0 24px rgba(121, 214, 255, 0.16);
+}
+
+.panel-topline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  color: rgba(221, 234, 255, 0.85);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #52c79a;
+  box-shadow: 0 0 12px #52c79a;
+  animation: pulseLive 2.2s infinite ease-in-out;
+}
+
+.panel-metric {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.metric-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(30, 144, 255, 0.2), rgba(65, 105, 225, 0.3));
+  color: #79d6ff;
+  border: 1px solid rgba(121, 214, 255, 0.25);
+}
+
+.metric-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.panel-metric small {
+  display: block;
+  color: rgba(214, 235, 255, 0.7);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  font-family: 'DM Mono', monospace;
+  text-transform: uppercase;
+}
+
+.panel-metric strong {
+  display: block;
+  margin-top: 4px;
+  color: #ffffff;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+
+.signal-stack {
+  padding-top: 16px;
+}
+
+.signal-stack > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(221, 234, 255, 0.8);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.signal-stack strong {
+  color: #ffffff;
+  font-size: 18px;
+  letter-spacing: -0.04em;
+}
+
+.mini-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.mini-bar i {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1e90ff, #52c79a);
+}
+
+.mini-bar i.muted {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.panel-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  gap: 8px;
+  color: rgba(218, 232, 255, 0.85);
+  font-size: 12px;
+}
+
+.panel-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.panel-list svg {
+  width: 16px;
+  height: 16px;
+  color: #52c79a;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Top Metrics Grid
+   -------------------------------------------------------------------------- */
+.top-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.metric-card {
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #e3e8f2;
+  box-shadow: 0 4px 20px rgba(18, 38, 77, 0.05);
+  transition: all 0.2s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(18, 38, 77, 0.08);
+  border-color: #cbd5e1;
+}
+
+.card-label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1e90ff;
+  font-weight: 800;
+  font-family: 'DM Mono', monospace;
+}
+
+.metric-card strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 24px;
+  letter-spacing: -0.05em;
+  color: #0f172a;
+}
+
+.metric-card span {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   CISCO-GRADE TECHNICAL ARCHITECTURE LAYOUT: HTTPS & TLS 1.3 GUIDE
+   ========================================================================== */
+
+.cisco-guide-wrapper {
+  margin-top: 36px;
+  scroll-margin-top: 24px;
+}
+
+.panel-surface {
+  border: 1px solid #e2e8f4;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.06);
+  position: relative;
+}
+
+/* Cisco Document Header */
+.cisco-doc-header {
+  padding: 28px 32px;
+  background: #0d1527;
+  border-radius: 20px 20px 0 0;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(121, 214, 255, 0.16);
+  position: relative;
+  overflow: hidden;
+}
+
+.cisco-doc-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 420px;
+  height: 100%;
+  background: radial-gradient(circle at 80% 30%, rgba(30, 144, 255, 0.18), transparent 70%);
+  pointer-events: none;
+}
+
+.cisco-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #79d6ff;
+  font-weight: 600;
+}
+
+.cisco-breadcrumbs span.separator {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.cisco-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.cisco-title-row h2 {
+  margin: 0;
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: #ffffff;
+  max-width: 780px;
+}
+
+.cisco-title-row p {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(220, 236, 255, 0.82);
+  max-width: 820px;
+}
+
+.cisco-badge-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cisco-pill {
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-family: 'DM Mono', monospace;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cisco-pill-blue {
+  background: rgba(30, 144, 255, 0.2);
+  color: #79d6ff;
+  border: 1px solid rgba(121, 214, 255, 0.35);
+}
+
+.cisco-pill-green {
+  background: rgba(82, 199, 154, 0.18);
+  color: #7ff0c5;
+  border: 1px solid rgba(82, 199, 154, 0.35);
+}
+
+.cisco-pill-dark {
+  background: rgba(255, 255, 255, 0.08);
+  color: #d1d5db;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Cisco Spec Strip */
+.cisco-spec-strip {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 32px;
+  background: #090e1a;
+  border-bottom: 1px solid #1e293b;
+  color: #94a3b8;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  flex-wrap: wrap;
+}
+
+.cisco-spec-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cisco-spec-item strong {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+.cisco-spec-divider {
+  width: 1px;
+  height: 12px;
+  background: #334155;
+}
+
+/* Cisco Two-Column Hub Layout */
+.cisco-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 0;
+  position: relative;
+}
+
+.cisco-main-content {
+  padding: 32px;
+  border-right: 1px solid #eef2f8;
+}
+
+/* Cisco Interactive Tab Navigation */
+.cisco-tabs-bar {
+  display: flex;
+  gap: 6px;
+  background: #f1f5f9;
+  padding: 5px;
+  border-radius: 12px;
+  margin-bottom: 28px;
+  overflow-x: auto;
+}
+
+.cisco-tab-button {
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.cisco-tab-button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.cisco-tab-button:hover {
+  color: #0f172a;
+}
+
+.cisco-tab-button.active {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+}
+
+.cisco-tab-button.active svg {
+  color: #1e90ff;
+}
+
+/* Tab 1: Visual TLS Handshake Flow */
+.handshake-container {
+  background: #f8fafd;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.handshake-intro {
+  margin-bottom: 20px;
+}
+
+.handshake-intro h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: #0f172a;
+}
+
+.handshake-intro p {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.handshake-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+
+.handshake-flow::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 27px;
+  width: 2px;
+  background: linear-gradient(180deg, #1e90ff, #52c79a);
+}
+
+.handshake-step {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 16px;
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px 20px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.handshake-step:hover,
+.handshake-step.is-selected {
+  border-color: #1e90ff;
+  box-shadow: 0 6px 20px rgba(30, 144, 255, 0.08);
+}
+
+.step-number-bubble {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #0f172a;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  z-index: 2;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.handshake-step.is-selected .step-number-bubble {
+  background: #1e90ff;
+}
+
+.step-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.step-header strong {
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.direction-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #475569;
+  font-weight: 600;
+}
+
+.direction-tag.client-server {
+  background: #eff6ff;
+  color: #1e90ff;
+}
+
+.direction-tag.server-client {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+.direction-tag.secure-both {
+  background: #faf5ff;
+  color: #9333ea;
+}
+
+.step-body {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.step-payload {
+  margin-top: 8px;
+  background: #0f172a;
+  color: #79d6ff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-x: auto;
+}
+
+/* Tab 2: Cisco Technical Protocol Comparison Matrix */
+.matrix-container {
+  margin-bottom: 28px;
+}
+
+.matrix-header {
+  margin-bottom: 16px;
+}
+
+.matrix-header h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: #0f172a;
+}
+
+.matrix-header p {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.cisco-matrix-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.cisco-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.cisco-matrix-table th {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 14px 18px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: 'DM Mono', monospace;
+  border-bottom: 2px solid #1e293b;
+}
+
+.cisco-matrix-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.cisco-matrix-table tr:hover td {
+  background: #f8fafd;
+}
+
+.cisco-matrix-table tr:last-child td {
+  border-bottom: none;
+}
+
+.feature-cell {
+  font-weight: 700;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.feature-cell svg {
+  width: 16px;
+  height: 16px;
+  color: #1e90ff;
+  flex-shrink: 0;
+}
+
+.http-cell {
+  color: #dc2626;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+}
+
+.https-cell {
+  color: #16a34a;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.risk-pill {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.risk-critical {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.risk-high {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.risk-secure {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+/* Sniffer Demo Box */
+.packet-sniffer-box {
+  margin-top: 20px;
+  background: #0b1120;
+  border-radius: 12px;
+  border: 1px solid #1e293b;
+  overflow: hidden;
+}
+
+.sniffer-tabs {
+  display: flex;
+  background: #0f172a;
+  padding: 8px 12px;
+  border-bottom: 1px solid #1e293b;
+  gap: 12px;
+}
+
+.sniffer-tab-btn {
+  background: transparent;
+  border: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sniffer-tab-btn.active {
+  background: #1e293b;
+  color: #38bdf8;
+}
+
+.sniffer-content {
+  padding: 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.sniffer-content .highlight-danger {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.15);
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+.sniffer-content .highlight-secure {
+  color: #4ade80;
+}
+
+/* Tab 3: Interactive X.509 Certificate Inspector */
+.cert-inspector-wrapper {
+  margin-bottom: 28px;
+}
+
+.cert-window {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.cert-window-header {
+  background: #f8fafc;
+  padding: 12px 18px;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cert-window-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.cert-window-title svg {
+  width: 16px;
+  height: 16px;
+  color: #10b981;
+}
+
+.cert-status-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.cert-window-body {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.cert-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cert-field-group small {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+
+.cert-field-group .field-value {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: #0f172a;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  word-break: break-all;
+}
+
+.cert-chain-box {
+  grid-column: span 2;
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.cert-chain-box p {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  color: #79d6ff;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.cert-hierarchy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+}
+
+.cert-hierarchy-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: calc(var(--depth) * 16px);
+  color: #cbd5e1;
+}
+
+.cert-hierarchy-node.active-cert {
+  color: #7ff0c5;
+  font-weight: 700;
+}
+
+/* Tab 4: Padlock Fallacy / Threat Model */
+.threat-model-container {
+  margin-bottom: 28px;
+}
+
+.truth-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.truth-card {
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+}
+
+.truth-card.guarantees {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.truth-card.fallacies {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.truth-card h4 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.truth-card.guarantees h4 {
+  color: #15803d;
+}
+
+.truth-card.fallacies h4 {
+  color: #b91c1c;
+}
+
+.truth-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.truth-card.guarantees li {
+  color: #166534;
+  display: flex;
+  gap: 8px;
+}
+
+.truth-card.fallacies li {
+  color: #991b1b;
+  display: flex;
+  gap: 8px;
+}
+
+.truth-card svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Cisco Security Advisories & Callouts */
+.cisco-advisory {
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 24px 0;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  position: relative;
+}
+
+.cisco-advisory-warning {
+  background: #fffbeb;
+  border-left: 4px solid #f59e0b;
+  border-right: 1px solid #fde68a;
+  border-top: 1px solid #fde68a;
+  border-bottom: 1px solid #fde68a;
+}
+
+.cisco-advisory-tip {
+  background: #eff6ff;
+  border-left: 4px solid #1e90ff;
+  border-right: 1px solid #bfdbfe;
+  border-top: 1px solid #bfdbfe;
+  border-bottom: 1px solid #bfdbfe;
+}
+
+.cisco-advisory-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cisco-advisory-warning .cisco-advisory-icon {
+  color: #d97706;
+}
+
+.cisco-advisory-tip .cisco-advisory-icon {
+  color: #2563eb;
+}
+
+.cisco-advisory-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cisco-advisory-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cisco-advisory-warning .cisco-advisory-tag {
+  color: #b45309;
+}
+
+.cisco-advisory-tip .cisco-advisory-tag {
+  color: #1d4ed8;
+}
+
+.cisco-advisory-body strong {
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.cisco-advisory-body p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+/* Interactive Verification Checklist */
+.guide-interactive-check {
+  margin-top: 28px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.guide-interactive-check h4 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.guide-check-items {
+  display: grid;
+  gap: 10px;
+}
+
+.guide-check-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.guide-check-item:hover {
+  border-color: #cbd5e1;
+}
+
+.guide-check-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #1e90ff;
+  cursor: pointer;
+}
+
+.guide-check-item.checked {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+/* --------------------------------------------------------------------------
+   Cisco Sidebar Navigation & Widgets
+   -------------------------------------------------------------------------- */
+.cisco-sidebar {
+  padding: 28px 24px;
+  background: #fafcff;
+  border-radius: 0 0 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cisco-toc-widget {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.cisco-toc-widget h4 {
+  margin: 0 0 12px;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.cisco-toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cisco-toc-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.15s ease;
+}
+
+.cisco-toc-link:hover,
+.cisco-toc-link.active {
+  background: #eff6ff;
+  color: #1e90ff;
+}
+
+.cisco-side-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.cisco-side-card h4 {
+  margin: 6px 0;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.cisco-side-card p {
+  margin: 0 0 14px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #64748b;
+}
+
+.cisco-scanner-card {
+  background: linear-gradient(145deg, #0d1527 0%, #152244 100%);
+  color: #ffffff;
+  border-color: rgba(121, 214, 255, 0.2);
+}
+
+.cisco-scanner-card h4 {
+  color: #ffffff;
+}
+
+.cisco-scanner-card p {
+  color: rgba(220, 236, 255, 0.8);
+}
+
+/* ==========================================================================
+   PHISHING CHECKLIST SECTION
+   ========================================================================== */
+
+.checklist-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.checklist-panel {
+  padding: 32px;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.section-head h2 {
+  margin: 8px 0 0;
+  font-size: clamp(22px, 2.2vw, 28px);
+  letter-spacing: -0.04em;
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.pill-cyan {
+  background: #eff6ff;
+  color: #1e90ff;
+}
+
+.pill-violet {
+  background: #f5f3ff;
+  color: #7c3aed;
+}
+
+.pill-red {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.checklist-items {
+  display: grid;
+  gap: 12px;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.checklist-item:hover {
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+
+.checklist-item.is-checked {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+.checklist-item input[type="checkbox"] {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  accent-color: #1e90ff;
+  cursor: pointer;
+}
+
+.checklist-item strong {
+  display: block;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.checklist-item p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* Score Panel */
+.score-panel {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.score-topline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.score-topline strong {
+  font-size: 38px;
+  letter-spacing: -0.05em;
+  color: #1e90ff;
+  font-weight: 800;
+}
+
+.score-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.score-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1e90ff, #52c79a);
+  transition: width 0.3s ease;
+}
+
+.score-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.score-box strong {
+  display: block;
+  font-size: 13px;
+  color: #0f172a;
+}
+
+.score-box p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.alert-panel {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  gap: 14px;
+}
+
+.alert-panel .callout-icon {
+  width: 28px;
+  height: 28px;
+  color: #d97706;
+  flex-shrink: 0;
+}
+
+.alert-panel strong {
+  display: block;
+  font-size: 13px;
+  color: #92400e;
+}
+
+.alert-panel ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+  color: #78350f;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   INCIDENT PLAYBOOK SECTION
+   ========================================================================== */
+
+.playbook {
+  padding: 32px;
+  margin-top: 36px;
+}
+
+.response-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.response-card {
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.response-card strong {
+  display: block;
+  font-size: 14px;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.response-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #64748b;
+}
+
+.resource-tone-cyan { border-top: 4px solid #0ea5e9; }
+.resource-tone-amber { border-top: 4px solid #f59e0b; }
+.resource-tone-red { border-top: 4px solid #ef4444; }
+.resource-tone-purple { border-top: 4px solid #8b5cf6; }
+.resource-tone-green { border-top: 4px solid #10b981; }
+.resource-tone-blue { border-top: 4px solid #3b82f6; }
+
+.playbook-lower {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.panel-surface-inner {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.timeline-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #0f172a;
+  margin-bottom: 16px;
+}
+
+.timeline-header svg {
+  width: 18px;
+  height: 18px;
+  color: #1e90ff;
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  padding-left: 12px;
+}
+
+.timeline-list::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 16px;
+  width: 2px;
+  background: #cbd5e1;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  position: relative;
+}
+
+.timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1e90ff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px #1e90ff;
+  margin-top: 4px;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.timeline-item small {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #1e90ff;
+}
+
+.timeline-item p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.action-box strong {
+  display: block;
+  font-size: 14px;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.action-box ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+  color: #475569;
+  display: grid;
+  gap: 8px;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   FINAL BANNER
+   ========================================================================== */
+
+.final-banner {
+  margin-top: 36px;
+  padding: 32px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: radial-gradient(circle at 10% 50%, rgba(30, 144, 255, 0.15), transparent 40%),
+              linear-gradient(135deg, #0d1527 0%, #152449 100%);
+  color: #ffffff;
+  border: 1px solid rgba(121, 214, 255, 0.18);
+  border-radius: 20px;
+}
+
+.final-banner h3 {
+  margin: 8px 0 0;
+  font-size: 26px;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .cisco-grid {
+    grid-template-columns: 1fr;
+  }
+  .cisco-main-content {
+    border-right: none;
+    border-bottom: 1px solid #eef2f8;
+  }
+  .cisco-sidebar {
+    border-radius: 0 0 20px 20px;
+  }
+  .top-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .response-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .resource-hero {
+    grid-template-columns: 1fr;
+  }
+  .hero-panel {
+    display: none;
+  }
+  .checklist-layout {
+    grid-template-columns: 1fr;
+  }
+  .playbook-lower {
+    grid-template-columns: 1fr;
+  }
+  .truth-grid {
+    grid-template-columns: 1fr;
+  }
+  .cert-window-body {
+    grid-template-columns: 1fr;
+  }
+  .cert-chain-box {
+    grid-column: span 1;
+  }
+  .final-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 580px) {
+  .top-metrics {
+    grid-template-columns: 1fr;
+  }
+  .response-grid {
+    grid-template-columns: 1fr;
+  }
+  .resource-nav {
+    display: none;
+  }
+  .cisco-spec-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .cisco-spec-divider {
+    display: none;
+  }
+  .cisco-main-content {
+    padding: 20px 16px;
+  }
+  .cisco-doc-header {
+    padding: 20px 16px;
+  }
+}
+
+/* ==========================================================================
+   KEYFRAME ANIMATIONS & MICRO-INTERACTIONS
+   ========================================================================== */
+
+@keyframes heroEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ambientFloat {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(25px, -15px) scale(1.04);
+  }
+  100% {
+    transform: translate(-20px, 20px) scale(0.98);
+  }
+}
+
+@keyframes pulseLive {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(82, 199, 154, 0.7);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(82, 199, 154, 0);
+    transform: scale(1.12);
+  }
+}
+
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cisco-tab-panel {
+  animation: tabFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}

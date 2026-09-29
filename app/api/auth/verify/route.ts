@@ -22,15 +22,18 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(resultUrl("expired"));
   }
 
+  // Deliberately NOT deleting the token here. Email providers and security
+  // software (AVG, Outlook Safe Links, corporate scanners, etc.) commonly
+  // "pre-visit" links in emails to check them for phishing before a person
+  // ever clicks — which would silently burn a strictly single-use token
+  // before the real click happens. Marking emailVerified is idempotent, so
+  // letting the token work repeatedly until it naturally expires (24h) is
+  // safe and avoids that entire class of false failures.
   const user = await prisma.user.update({
     where: { id: record.userId },
     data: { emailVerified: true },
   });
-  // Single-use: delete the token now that it's been consumed.
-  await prisma.verificationToken.delete({ where: { id: record.id } }).catch(() => {});
 
-  // Verifying successfully logs you in — no need to make someone type their
-  // password again immediately after clicking an email link.
   const sessionToken = await createUserSession(user.id);
   const response = NextResponse.redirect(resultUrl("success"));
   response.cookies.set(USER_SESSION_COOKIE_NAME, sessionToken, {

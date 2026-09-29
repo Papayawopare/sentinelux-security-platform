@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { MegaNav } from "../components/mega-nav";
+import { AccountMenu } from "../components/AccountMenu";
+import "./demo-report.css";
 import {
   ArrowRightIcon, CheckBadgeIcon, CheckCircleIcon, ChevronDownIcon,
   ClipboardDocumentCheckIcon, EnvelopeIcon, GlobeAltIcon, LockClosedIcon,
@@ -22,7 +24,7 @@ function NavItem({ label }: { label: string }) {
 
 export default function Home() {
   const [tab, setTab] = useState("teams");
-  const [notice, setNotice] = useState(false);
+  const [showDemoReport, setShowDemoReport] = useState(false);
 
   return (
     <main>
@@ -30,7 +32,7 @@ export default function Home() {
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label="SentinelUX home"><span className="mark">S</span>sentinel<span>UX</span></a>
         <MegaNav />
-        <div className="header-actions"><a className="sign-in" href="/profile">Sign in</a><a className="small-cta" href="/check">Check my website <ArrowRightIcon /></a></div>
+        <div className="header-actions"><AccountMenu /><a className="small-cta" href="/check">Check my website <ArrowRightIcon /></a></div>
       </header>
 
       <section className="hero" id="top">
@@ -48,7 +50,7 @@ export default function Home() {
           <div className="panel-domain"><div className="domain-icon"><GlobeAltIcon /></div><div><small>YOUR VERIFIED DOMAIN</small><strong>yourwebsite.com</strong></div><CheckBadgeIcon /></div>
           <div className="readiness"><div><span>Safety readiness</span><strong>86<span>/100</span></strong></div><div className="meter"><i /><i /><i /><i /><i className="muted" /></div></div>
           <div className="panel-list"><p><CheckCircleIcon /> Secure connection enabled</p><p><CheckCircleIcon /> Privacy headers detected</p><p className="info"><ArrowRightIcon /> 2 improvement guides ready</p></div>
-          <button onClick={() => setNotice(true)}>View safe report <ArrowRightIcon /></button>
+          <button onClick={() => setShowDemoReport(true)}>View safe report <ArrowRightIcon /></button>
         </div>
       </section>
 
@@ -73,7 +75,58 @@ export default function Home() {
       <section className="safety-promise"><p className="eyebrow light"><span /> A CLEARER WAY TO BUILD DEFENCE</p><h2>Security is a shared<br/><em>responsibility.</em></h2><p>SentinelUX exists to help people act with confidenceâ€”not fear. We teach, guide, and check with permission at every step.</p><a className="primary-cta" href="/profile">Meet the project <ArrowRightIcon /></a></section>
 
       <footer id="profile"><div className="footer-main"><div><a className="wordmark footer-mark" href="#top"><span className="mark">S</span>sentinel<span>UX</span></a><p>Practical security education for a safer digital world.</p><div className="socials"><a href="#">in</a><a href="#">ð•</a><a href="#">â—Ž</a></div></div><div><h4>Platform</h4><a href="/check">Safe website check</a><a href="/learn">Learning hub</a><a href="/quiz">Phishing quiz</a><a href="/security">Safety principles</a></div><div><h4>Learn</h4><a href="/learn">Credential safety</a><a href="/learn">HTTPS & forms</a><a href="/learn">Incident response</a><a href="/learn">For businesses</a></div><div><h4>Support</h4><a href="#">Contact</a><a href="https://www.csa.gov.gh" target="_blank">Report a concern</a><a href="https://www.csa.gov.gh" target="_blank">Cyber Security Authority Ghana</a><a href="/api/retention">Privacy & retention</a></div></div><div className="footer-bottom"><span>Â© 2026 SentinelUX. Built for safer digital spaces.</span><span>English (Ghana) Â· Privacy Â· Terms</span></div></footer>
-      {notice && <div className="notice" role="status"><CheckBadgeIcon /><span>Demo report ready â€” connect this button to the verified-domain flow next.</span><button onClick={() => setNotice(false)}>Ã—</button></div>}
+      {showDemoReport && (
+        <div className="demo-overlay" role="dialog" aria-modal="true" onClick={() => setShowDemoReport(false)}>
+          <div className="demo-modal" onClick={event => event.stopPropagation()}>
+            <button className="demo-close" onClick={() => setShowDemoReport(false)} aria-label="Close">×</button>
+            <span className="demo-badge">DEMO REPORT · SAMPLE DATA</span>
+            <h2>Safety readiness report</h2>
+            <p className="demo-domain">yourwebsite.com · generated just now</p>
+
+            <div className="demo-score-row">
+              <strong>
+                86<small>/100</small>
+              </strong>
+              <span>
+                This is a sample report showing what your private results will look like once you verify and
+                check a real domain.
+              </span>
+            </div>
+
+            <div className="demo-findings">
+              <article className="demo-finding">
+                <span className="sev good">Good</span>
+                <h4>Secure connection enabled</h4>
+                <p>TLS 1.3 confirmed on the homepage — visitors connect over an encrypted channel.</p>
+              </article>
+              <article className="demo-finding">
+                <span className="sev good">Good</span>
+                <h4>Privacy headers detected</h4>
+                <p>Referrer-Policy and X-Content-Type-Options were both present on the response.</p>
+              </article>
+              <article className="demo-finding">
+                <span className="sev medium">Medium</span>
+                <h4>Missing Content-Security-Policy header</h4>
+                <p>Add a CSP tailored to the resources your site actually needs to reduce injection risk.</p>
+              </article>
+              <article className="demo-finding">
+                <span className="sev low">Low</span>
+                <h4>Cookie missing SameSite attribute</h4>
+                <p>Choose an appropriate SameSite policy (Lax or Strict) for cookies your site sets.</p>
+              </article>
+            </div>
+
+            <div className="demo-actions">
+              <button className="demo-print-btn" onClick={() => window.print()}>
+                Print this demo report
+              </button>
+              <a className="demo-cta-btn" href="/check">
+                Run a real check on your own site →
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

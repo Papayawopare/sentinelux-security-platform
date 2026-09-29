@@ -1,0 +1,30 @@
+.demo-overlay{position:fixed;inset:0;background:rgba(9,10,16,.72);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:100;padding:24px;animation:demo-fade .2s ease-out}
+@keyframes demo-fade{from{opacity:0}to{opacity:1}}
+.demo-modal{background:#fff;border-radius:14px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:36px;position:relative;animation:demo-pop .25s cubic-bezier(.2,.9,.3,1)}
+@keyframes demo-pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.demo-close{position:absolute;top:18px;right:18px;background:#f4f5f9;border:0;border-radius:50%;width:32px;height:32px;font-size:16px;color:#63677a;cursor:pointer}
+.demo-badge{display:inline-block;background:#eff4ff;color:#2c4ea8;font:800 10px 'DM Mono',monospace;letter-spacing:.06em;padding:5px 10px;border-radius:20px;margin-bottom:16px}
+.demo-modal h2{font-size:22px;letter-spacing:-.03em;margin:0 0 4px}
+.demo-modal .demo-domain{color:#8b8fa0;font-size:12px;margin:0 0 22px}
+.demo-score-row{display:flex;align-items:center;gap:18px;background:#f8f9fc;border-radius:10px;padding:18px 20px;margin-bottom:22px}
+.demo-score-row strong{font-size:34px;letter-spacing:-.04em}
+.demo-score-row strong small{font-size:13px;color:#8b8fa0;font-weight:600}
+.demo-score-row span{font-size:11px;color:#63677a;font-weight:700}
+.demo-findings{display:grid;gap:12px;margin-bottom:24px}
+.demo-finding{border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.demo-finding .sev{display:inline-block;font:800 9px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:4px;margin-bottom:8px}
+.demo-finding .sev.medium{background:#fdecef;color:#96162f}
+.demo-finding .sev.low{background:#fff4d9;color:#7a5b0f}
+.demo-finding .sev.good{background:#e9f8f0;color:#146b46}
+.demo-finding h4{margin:0 0 4px;font-size:13px}
+.demo-finding p{margin:0;font-size:12px;color:#63677a;line-height:1.6}
+.demo-actions{display:flex;gap:12px;flex-wrap:wrap}
+.demo-actions button,.demo-actions a{font-size:11px;font-weight:800;padding:11px 16px;border-radius:6px}
+.demo-print-btn{background:#171823;color:#fff;border:0;cursor:pointer}
+.demo-cta-btn{background:transparent;border:1px solid var(--line);color:#15151c}
+@media print{
+  body *{visibility:hidden}
+  .demo-modal,.demo-modal *{visibility:visible}
+  .demo-modal{position:absolute;top:0;left:0;box-shadow:none;max-height:none;overflow:visible;width:100%}
+  .demo-close,.demo-actions{display:none}
+}

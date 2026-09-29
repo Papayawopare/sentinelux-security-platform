@@ -19,5 +19,5 @@ export async function GET(request: NextRequest) {
       evidenceReceivedAt: v.evidenceReceivedAt ?? null,
     }));
 
-  return NextResponse.json({ reviewer, pending });
+  return NextResponse.json({ reviewer, email: reviewer, pending });
 }

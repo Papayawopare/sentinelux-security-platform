@@ -1,0 +1,15 @@
+.account-menu{position:relative}
+.account-chip{display:flex;align-items:center;gap:8px;background:transparent;border:0;font-weight:800;font-size:12px;color:#15151c;cursor:pointer;padding:0;font-family:inherit}
+.account-avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--royal));color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:0 0 auto}
+.account-avatar.large{width:44px;height:44px;font-size:16px}
+.account-panel{position:absolute;top:calc(100% + 16px);right:0;width:300px;background:#fff;border:1px solid #e1e5ec;border-radius:10px;box-shadow:0 22px 48px rgba(22,27,43,.16);padding:20px;z-index:40;animation:account-panel-in .18s ease-out both}
+@keyframes account-panel-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.account-panel-header{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid #eef0f4;margin-bottom:14px}
+.account-panel-header strong{display:block;font-size:14px;letter-spacing:-.01em}
+.account-panel-header small{display:block;color:#8b8fa0;font-size:11px;margin-top:2px}
+.account-panel-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.account-panel-fields span{display:block;font-size:9px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8b8fa0;margin-bottom:2px}
+.account-panel-fields strong{font-size:12px;color:#15151c}
+.account-panel-signout{width:100%;background:#f4f5f9;border:1px solid #e1e5ec;border-radius:6px;padding:10px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit}
+.account-panel-signout:hover{background:#ebedf3}
+@media(max-width:560px){.account-panel{right:-60px;width:min(300px,calc(100vw - 40px))}}

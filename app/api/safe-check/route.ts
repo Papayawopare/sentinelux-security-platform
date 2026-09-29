@@ -51,7 +51,19 @@ export async function POST(request: NextRequest) {
     status: "verification_required",
     domain: body.domain.toLowerCase(),
     nextSteps: ["Choose DNS TXT or verification-file ownership proof", "Complete verification", "Review the retention policy before requesting a public-signal report"],
-    scope: ["HTTPS/TLS", "redirects", "security headers", "cookie flags", "mixed content", "exposed metadata guidance"],
-    excluded: ["password attacks", "exploit execution", "sensitive-path discovery", "authenticated testing"],
+    scope: [
+      "HTTPS/TLS configuration & ciphers",
+      "DNS security records (SPF, DMARC, CAA)",
+      "Multi-page internal link crawling (headers & mixed content)",
+      "Sensitive configuration & repository exposure (.env, .git)",
+      "Software version fingerprinting & CVE advisories",
+      "Security headers & cookie flags"
+    ],
+    excluded: [
+      "password & credential brute-force attacks",
+      "active exploit execution or weaponized payloads",
+      "invasive state-changing transactions",
+      "automated credential login / authenticated testing"
+    ],
   }, { status: 202 });
 }

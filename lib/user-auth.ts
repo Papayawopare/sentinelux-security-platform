@@ -26,6 +26,31 @@ export function isValidEmail(email: unknown): email is string {
   return typeof email === "string" && email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+export function isNonEmptyString(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0 && value.trim().length <= 200;
+}
+
+export const MIN_SIGNUP_AGE = 16;
+
+function calculateAge(dob: Date, on: Date = new Date()): number {
+  let age = on.getFullYear() - dob.getFullYear();
+  const monthDiff = on.getMonth() - dob.getMonth();
+  if (monthDiff < 0 || (monthDiff === 0 && on.getDate() < dob.getDate())) age -= 1;
+  return age;
+}
+
+/** Returns a valid Date if the value is a real date, not in the future, and meets MIN_SIGNUP_AGE — otherwise null. */
+export function isValidDateOfBirth(value: unknown): Date | null {
+  if (typeof value !== "string" || !value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  const now = new Date();
+  if (date > now) return null;
+  const age = calculateAge(date, now);
+  if (age < MIN_SIGNUP_AGE || age > 120) return null;
+  return date;
+}
+
 export function normaliseEmail(email: string): string {
   return email.trim().toLowerCase();
 }
@@ -116,7 +141,7 @@ export async function getUserIdFromRequest(request: NextRequest): Promise<string
   return verifyUserSessionToken(request.cookies.get(SESSION_COOKIE_NAME)?.value);
 }
 
-/** SHA-256 hash of an email-verification token, for storing/looking it up without ever keeping the raw value. */
+/** SHA-256 hash of an email-verification (or password-reset) token, for storing/looking it up without ever keeping the raw value. */
 export async function hashVerificationToken(rawToken: string): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(rawToken));
   return toBase64Url(new Uint8Array(digest));
@@ -126,4 +151,13 @@ export function newRawVerificationToken(): string {
   const bytes = new Uint8Array(32);
   crypto.getRandomValues(bytes);
   return toBase64Url(bytes);
+}
+
+// Password-reset tokens use the exact same hashing scheme as email
+// verification — a separate name is kept just for readability at call sites.
+export const hashPasswordResetToken = hashVerificationToken;
+export const newRawPasswordResetToken = newRawVerificationToken;
+
+export function isValidGender(value: unknown, allowed: readonly string[]): value is string {
+  return typeof value === "string" && allowed.includes(value);
 }
