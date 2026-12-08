@@ -589,63 +589,6 @@ Digital forensic workflows should emphasize:
 
 ---
 
-# Environment Variables
-
-SentinelUX uses environment variables for configuration and sensitive services.
-
-Create a local environment file:
-
-```text
-.env.local
-```
-
-Example structure:
-
-```env
-DATABASE_URL="your_database_connection_string"
-
-# Authentication / application secrets
-AUTH_SECRET="your_auth_secret"
-
-# Email / SMTP configuration
-SMTP_HOST="your_smtp_host"
-SMTP_PORT="your_smtp_port"
-SMTP_USER="your_smtp_username"
-SMTP_PASSWORD="your_smtp_password"
-SMTP_FROM="your_sender_address"
-```
-
-The exact variables required may depend on the enabled services and current application implementation.
-
-### Important
-
-**Never commit real credentials to GitHub.**
-
-Do not place production:
-
-- API keys
-- Database passwords
-- SMTP passwords
-- Authentication secrets
-- Private tokens
-
-inside the repository.
-
-Use `.env.example` to document required variables without exposing their values.
-
-Example:
-
-```env
-DATABASE_URL=
-AUTH_SECRET=
-SMTP_HOST=
-SMTP_PORT=
-SMTP_USER=
-SMTP_PASSWORD=
-SMTP_FROM=
-```
-
----
 
 # Installation
 
@@ -1154,4 +1097,4 @@ Open `http://localhost:3000`.
 
 `POST /api/safe-check` is a boundary for the future verified-domain flow, not a scanner. It validates a domain and explicit consent, rate-limits requests, and returns `verification_required`. It **does not** contact a supplied target or attempt password attacks, exploitation, path discovery, or authenticated tests.
 
-The production flow should be: account authentication → explicit consent with versioned text → ownership verification (DNS TXT / verification file / reviewed business evidence) → allowlist entry → public-signal report → encrypted report retention with a published retention period → immutable audit trail. Breach reporting should only link users to the appropriate official reporting path, including the [Cyber Security Authority Ghana](https://www.csa.gov.gh), and should never submit personal data automatically.
+The production flow should be: account authentication → explicit consent with versioned text → ownership verification (DNS TXT/verification file / reviewed business evidence) → allowlist entry → public-signal report → encrypted report retention with a published retention period → immutable audit trail. Breach reporting should only link users to the appropriate official reporting path, including the [Cyber Security Authority Ghana](https://www.csa.gov.gh), and should never submit personal data automatically.
